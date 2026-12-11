@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-05T04:00:46.768Z",
-  "lastChecked": "2026-12-05T08:00:44.956Z",
+  "lastUpdated": "2026-12-11T08:00:46.826Z",
+  "lastChecked": "2026-12-11T08:00:46.826Z",
   "confirmedCases": [
     {
       "id": 1,
@@ -882,8 +882,8 @@
       "state": "TX",
       "lat": 31.6546,
       "lng": -106.3033,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-09",
       "notes": "First El Paso County case and the TWENTY-SIXTH county of the US outbreak; Texas's twentieth affected county and fifty-eighth case, and the seventh canine (dog) detection overall; by far the most populous county the outbreak has reached — about 870,000 people — and the first case in a major metropolitan area rather than ranch country, which is why the Texas Animal Health Commission drew the infested zone across the whole of El Paso County; the dog was in Socorro, Texas per State Rep. Mary Gonzalez, so unlike most cases in this dataset the coordinates are the reported community rather than the county seat; El Paso County wraps the western tip of Texas between Dona Ana County, NM (4 cases, all active) and Ciudad Juarez, so this detection joins the Texas and New Mexico clusters into one continuous band along the Rio Grande; domestic animal; SU:28252:27, SS:12725:27; confirmed per APHIS dashboard Oct 27; DATE CORRECTED 2026-11-04: 2026-10-27 -> 2026-10-26 to match the APHIS confirmed date in the case-level export (SU:28252:27)"
     },
     {
@@ -1064,8 +1064,8 @@
       "state": "NM",
       "lat": 32.2573,
       "lng": -107.771,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-06",
       "notes": "Third Luna County case and the thirty-ninth bovine (cattle) detection of the US outbreak, the county's THIRD head of cattle after the Oct 26 and Oct 29 cows. BACKFILL from the full case-level export, absent from the Nov 2 export. One of THREE Luna cases confirmed on Oct 30 (with cases 84 and 85), which triples the county in a single day from 2 cases to 5. All 5 Luna cases are active, and Oct 30 delivered three cases each to Luna, Grant and Dona Ana — only Crockett County's four on Jun 24 has ever beaten that in a single county-day. Luna sits between the Hidalgo and Dona Ana clusters on the Mexican border, and with Grant to the north it completes an unbroken line of active counties running the full width of southern New Mexico from the Arizona line to the Texas line. Domestic animal; APHIS reports location at county level, so the coordinates are offset slightly from the other Luna cases near the county seat (Deming) so the pins do not render on top of each other; SU:28414:27, SS:12794:27; confirmed per APHIS dashboard Oct 30"
     },
     {
@@ -1077,8 +1077,8 @@
       "state": "NM",
       "lat": 32.2915,
       "lng": -107.7338,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-06",
       "notes": "Fourth Luna County case and LUNA'S FIRST DOG, the eleventh canine detection of the US outbreak. BACKFILL from the full case-level export, absent from the Nov 2 export. Confirmed Oct 30 with cases 83 and 85, the three cases that took Luna from 2 to 5 in one day. This is Luna's second species, and it leaves Hidalgo as the only New Mexico border-corridor county with more than one case that has produced nothing but cattle — Luna, Grant and Dona Ana all now carry companion-animal detections. Dogs are now 14 of the outbreak's 99 animal cases and 7 of the 42 active, and they are the clearest signal that the fly is in the environment rather than moving with livestock shipments, because dogs are not shipped on permits. Domestic animal; APHIS reports location at county level, so the coordinates are offset slightly from the other Luna cases near the county seat (Deming) so the pins do not render on top of each other; SU:28415:27, SS:12795:27; confirmed per APHIS dashboard Oct 30"
     },
     {
@@ -1220,8 +1220,8 @@
       "state": "NM",
       "lat": 32.3617,
       "lng": -108.6949,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-06",
       "notes": "Second Hidalgo County, NM case and the forty-fourth bovine (cattle) detection of the US outbreak. This is the row the APHIS dashboard reports as its most recent detection (SU:28516:27). One of THREE Hidalgo cattle confirmed on Nov 3 (with cases 95 and 96) — the county's first cases since the Oct 22 cow that opened it, and a jump from 1 case to 4 in a single day. All 4 Hidalgo cases are cattle and all 4 are ACTIVE, making it the OUTBREAK'S LARGEST SINGLE-SPECIES CLUSTER, ahead of Hudspeth TX and Zavala TX at 3 cattle each. Nov 3 is the most recent detection date on the APHIS dashboard as of this sync. Hidalgo is New Mexico's bootheel, the southwesternmost county in the state, wedged between Arizona and the Mexican border and adjoining Cochise County, AZ, which added Arizona's second case on Oct 31 (case 87). Three cattle on one day in a four-case county, all active, with the neighbouring Arizona county also active, puts the outbreak's western edge in the same shape its eastern edge was in two weeks ago. Domestic animal; APHIS reports location at county level, so the coordinates are offset slightly from the Oct 22 case and the two other Nov 3 cases so the pins do not render on top of each other; SU:28516:27, SS:12818:27; confirmed per APHIS dashboard Nov 3"
     },
     {
@@ -1233,8 +1233,8 @@
       "state": "NM",
       "lat": 32.3389,
       "lng": -108.7197,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-06",
       "notes": "Third Hidalgo County, NM case and the forty-fifth bovine (cattle) detection of the US outbreak. The second of three Hidalgo cattle confirmed Nov 3, the county's largest single day and the day that took it from 1 case to 4, all cattle and all active. Nov 3 is the most recent detection date on the APHIS dashboard as of this sync, and it carries SEVEN of the outbreak's 99 cases — three here, one Otero horse and three Pecos sheep — which is the second-largest single day of the outbreak behind Oct 30's eleven. Hidalgo's bootheel geography puts it on two international and two state boundaries at once. Domestic animal; APHIS reports location at county level, so the coordinates are offset slightly from the Oct 22 case and the two other Nov 3 cases so the pins do not render on top of each other; SU:28518:27, SS:12816:27; confirmed per APHIS dashboard Nov 3"
     },
     {
@@ -1246,8 +1246,8 @@
       "state": "NM",
       "lat": 32.3617,
       "lng": -108.7197,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-06",
       "notes": "Fourth Hidalgo County, NM case and the forty-sixth bovine (cattle) detection of the US outbreak — the last of the three Hidalgo cattle confirmed Nov 3, which are the outbreak's most recent cases. The three carry APHIS ids SU:28516:27, SU:28518:27 and SU:28519:27; SU:28517:27 does not appear in the export at all, so there is no fourth Nov 3 Hidalgo row hiding behind a gap in the numbering. Cattle are now 46 of the outbreak's 99 animal cases, 23 of them active. With this batch New Mexico reaches 29 cases across 7 counties and 26 ACTIVE — more than double Texas's 14 active from 68 cases, and up from 5 total cases in mid-October. The New Mexico border corridor from Hidalgo through Luna and Grant to Dona Ana now holds 24 cases, 22 of them active, and every county in it recorded a case within the last five days. Domestic animal; APHIS reports location at county level, so the coordinates are offset slightly from the Oct 22 case and the two other Nov 3 cases so the pins do not render on top of each other; SU:28519:27, SS:12817:27; confirmed per APHIS dashboard Nov 3"
     },
     {
@@ -1259,8 +1259,8 @@
       "state": "NM",
       "lat": 32.6005,
       "lng": -105.4005,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-06",
       "notes": "Third Otero County case and the NINTH EQUINE (horse) detection of the US outbreak, the county's SECOND horse in five days after case 86 on Oct 30. All 3 Otero cases are ACTIVE. Horses are now 9 of the outbreak's 99 cases and 7 of the 42 active — the species with the highest active share of any with more than one case. Otero is the only New Mexico county in the outbreak that is not on the Mexican border and not in the southwestern corridor: it sits north and east of Dona Ana across the Tularosa Basin and contains Alamogordo, Holloman AFB and White Sands. Two horses there in five days, both active, is the clearest evidence in this sync that the New Mexico detections are moving inland rather than tracking the border. Domestic animal; APHIS reports location at county level, so the coordinates are offset slightly from the other two Otero cases near the county seat (Alamogordo) so the pins do not render on top of each other; SU:28512:27, SS:12819:27; confirmed per APHIS dashboard Nov 3"
     },
     {
@@ -1584,8 +1584,8 @@
       "state": "TX",
       "lat": 31.736613762977186,
       "lng": -106.23527378097789,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-08",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-08. APHIS reports location at county level, so the pin is approximate; SU:28613:27, SS:12875:27."
     },
     {
@@ -1701,8 +1701,8 @@
       "state": "NM",
       "lat": 31.869833679887073,
       "lng": -108.78010835308433,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-06",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-12. APHIS reports location at county level, so the pin is approximate; SU:28842:27, SS:12902:27."
     },
     {
@@ -1766,8 +1766,8 @@
       "state": "TX",
       "lat": 27.058905261151164,
       "lng": -98.73800923256191,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-09",
       "notes": "THE JUNE SOUTH TEXAS CORRIDOR REOPENS. Jim Hogg's only previous case was a cow confirmed Jun 26, inactive for nearly five months, and the county had been the outbreak's eastern limit that whole time. This is the second of the original June counties to restart on Nov 13, alongside La Salle — and the Nov 2 Zapata and Nov 2/Nov 4/Nov 16 Starr cases sit in the same corridor. A county that closed out in June producing a new case in November is the clearest evidence in the data that an inactive county cannot be treated as a finished one, the same lesson Pecos delivered on Nov 3. Domestic animal; APHIS reports location at county level; SU:28738:27; confirmed per APHIS case-level export Nov 13."
     },
     {
@@ -1779,8 +1779,8 @@
       "state": "TX",
       "lat": 28.34534250848104,
       "lng": -99.1033247153953,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-06",
       "notes": "LA SALLE RESTARTS AFTER FIVE MONTHS — the first of two cattle confirmed here on Nov 13. La Salle was one of the outbreak's ORIGINAL counties, holding cases 3 and 6 on Jun 7 and Jun 8, both inactive since the summer. These two cases are the county's third and fourth and its first since. La Salle, Jim Hogg (also reopened Nov 13), Zapata and Starr form the South Texas corridor between Laredo and the Rio Grande Valley that opened the outbreak in June, closed by midsummer, and is now generating cases again. Domestic animal; APHIS reports location at county level, so coordinates are offset slightly from the two June cases so the pins do not render on top of each other; SU:28746:27; confirmed per APHIS case-level export Nov 13."
     },
     {
@@ -1792,8 +1792,8 @@
       "state": "TX",
       "lat": 28.328415479332946,
       "lng": -99.1078559536624,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-08",
       "notes": "The second of two La Salle County cattle confirmed Nov 13, and the county's fourth case. Same-day pairs in one county have been a recurring feature of this outbreak — Hudspeth on Oct 23 and Nov 5, Dona Ana on Oct 24, Luna on Nov 6, Terrell on Nov 13 — and they usually mean one premises rather than two separate introductions. La Salle's two June cases were also consecutive days. Domestic animal; APHIS reports location at county level, so coordinates are offset slightly from the other La Salle cases; SU:28901:27; confirmed per APHIS case-level export Nov 13."
     },
     {
@@ -1831,8 +1831,8 @@
       "state": "TX",
       "lat": 29.828290419514985,
       "lng": -103.26178105285933,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-08",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-15. APHIS reports location at county level, so the pin is approximate; SU:28940:27, SS:12932:27."
     },
     {
@@ -1844,8 +1844,8 @@
       "state": "TX",
       "lat": 26.531982640743855,
       "lng": -98.75308051272083,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-08",
       "notes": "THE SOUTHERNMOST CASE OF THE US OUTBREAK, at 26.53N in the Rio Grande Valley, and the most recent case in the tracker. Starr's fourth case and its third active: the county's first was a cow on Jul 18, then a dog on Nov 2 and a cow on Nov 4, so Starr has produced three cases in fifteen days after a single case in the preceding four months. Starr sits directly on the Rio Grande opposite Tamaulipas, which makes it the county where northward fly pressure from Mexico would show up first, and it is one of the South Texas corridor counties — with La Salle, Jim Hogg and Zapata — that all restarted this month. Domestic animal; APHIS reports location at county level, so coordinates are offset slightly from the other Starr cases; SU:28982:27; confirmed per APHIS case-level export Nov 16."
     },
     {
@@ -1870,8 +1870,8 @@
       "state": "TX",
       "lat": 27.75405179136998,
       "lng": -99.31987297315742,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-09",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-17. APHIS reports location at county level, so the pin is approximate; SU:29064:27."
     },
     {
@@ -1883,8 +1883,8 @@
       "state": "NM",
       "lat": 32.47503889674837,
       "lng": -104.29843899126872,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-09",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-18. APHIS reports location at county level, so the pin is approximate; SU:29092:27, SS:12960:27."
     },
     {
@@ -1909,8 +1909,8 @@
       "state": "AZ",
       "lat": 33.257257244665865,
       "lng": -109.26235878023402,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-06",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-19. APHIS reports location at county level, so the pin is approximate; SU:29159:27, SS:12982:27."
     },
     {
@@ -1922,8 +1922,8 @@
       "state": "AZ",
       "lat": 33.216464607388296,
       "lng": -109.25052688337064,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-10",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-19. APHIS reports location at county level, so the pin is approximate; SU:29094:27, SS:12985:27."
     },
     {
@@ -1948,8 +1948,8 @@
       "state": "NM",
       "lat": 32.58855830417228,
       "lng": -105.7605479779347,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-08",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-19. APHIS reports location at county level, so the pin is approximate; SU:29153:27, SS:12970:27."
     },
     {
@@ -1974,8 +1974,8 @@
       "state": "TX",
       "lat": 29.990912726479912,
       "lng": -104.24375967772258,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-09",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-19. APHIS reports location at county level, so the pin is approximate; SU:29083:27, SS:12990:27."
     },
     {
@@ -2356,6 +2356,19 @@
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-25. APHIS reports location at county level, so the pin is approximate; SU:29433:27, SS:13067:27."
     },
     {
+      "id": 192,
+      "date": "2026-11-25",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Webb",
+      "state": "TX",
+      "lat": 27.73837220502501,
+      "lng": -99.32444900745384,
+      "status": "inactive",
+      "inactiveDate": "2026-12-08",
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-28. APHIS reports location at county level, so the pin is approximate; SU:29651:27, SS:13070:27."
+    },
+    {
       "id": 185,
       "date": "2026-11-28",
       "species": "Bovine",
@@ -2445,19 +2458,6 @@
       "status": "active",
       "inactiveDate": null,
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-28. APHIS reports location at county level, so the pin is approximate; SU:29726:27, SS:13071:27."
-    },
-    {
-      "id": 192,
-      "date": "2026-11-28",
-      "species": "Bovine",
-      "animal": "Cattle",
-      "county": "Webb",
-      "state": "TX",
-      "lat": 27.73837220502501,
-      "lng": -99.32444900745384,
-      "status": "active",
-      "inactiveDate": null,
-      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-28. APHIS reports location at county level, so the pin is approximate; SU:29651:27, SS:13070:27."
     },
     {
       "id": 193,
@@ -2835,6 +2835,227 @@
       "status": "active",
       "inactiveDate": null,
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-04. APHIS reports location at county level, so the pin is approximate; SU:30220:27, SS:13136:27."
+    },
+    {
+      "id": 222,
+      "date": "2026-12-05",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Cameron",
+      "state": "TX",
+      "lat": 26.124493166103406,
+      "lng": -97.47044388217151,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-05. APHIS reports location at county level, so the pin is approximate; SU:30290:27, SS:13143:27."
+    },
+    {
+      "id": 223,
+      "date": "2026-12-05",
+      "species": "Canine",
+      "animal": "Dog",
+      "county": "Dona Ana",
+      "state": "NM",
+      "lat": 32.34333775113934,
+      "lng": -106.85422715477272,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-05. APHIS reports location at county level, so the pin is approximate; SU:30431:27, SS:13141:27."
+    },
+    {
+      "id": 224,
+      "date": "2026-12-05",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Duval",
+      "state": "TX",
+      "lat": 27.665938291147526,
+      "lng": -98.49631292152633,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-05. APHIS reports location at county level, so the pin is approximate; SU:30338:27, SS:13145:27."
+    },
+    {
+      "id": 225,
+      "date": "2026-12-05",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Starr",
+      "state": "TX",
+      "lat": 26.512816507739704,
+      "lng": -98.71572178596952,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-05. APHIS reports location at county level, so the pin is approximate; SU:30343:27, SS:13144:27."
+    },
+    {
+      "id": 226,
+      "date": "2026-12-07",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Duval",
+      "state": "TX",
+      "lat": 27.654413066839073,
+      "lng": -98.50823530554494,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-07. APHIS reports location at county level, so the pin is approximate; SU:30493:27, SS:13149:27."
+    },
+    {
+      "id": 227,
+      "date": "2026-12-07",
+      "species": "Equine",
+      "animal": "Horse",
+      "county": "Starr",
+      "state": "TX",
+      "lat": 26.54251511610475,
+      "lng": -98.72866908103289,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-07. APHIS reports location at county level, so the pin is approximate; SU:30494:27, SS:13150:27."
+    },
+    {
+      "id": 228,
+      "date": "2026-12-08",
+      "species": "Canine",
+      "animal": "Dog",
+      "county": "Brewster",
+      "state": "TX",
+      "lat": 29.814614282543282,
+      "lng": -103.25335351929215,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-08. APHIS reports location at county level, so the pin is approximate; SU:30495:27, SS:13157:27."
+    },
+    {
+      "id": 229,
+      "date": "2026-12-08",
+      "species": "Equine",
+      "animal": "Horse",
+      "county": "Zapata",
+      "state": "TX",
+      "lat": 26.976384625655914,
+      "lng": -99.2016180601215,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-08. APHIS reports location at county level, so the pin is approximate; SU:30560:27, SS:13156:27."
+    },
+    {
+      "id": 230,
+      "date": "2026-12-09",
+      "species": "Canine",
+      "animal": "Dog",
+      "county": "Jeff Davis",
+      "state": "TX",
+      "lat": 30.64073362350441,
+      "lng": -104.19689214490181,
+      "status": "inactive",
+      "inactiveDate": "2026-12-09",
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-09. APHIS reports location at county level, so the pin is approximate; SU:30901:27, SS:13170:27."
+    },
+    {
+      "id": 231,
+      "date": "2026-12-09",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Jim Hogg",
+      "state": "TX",
+      "lat": 27.07034367427803,
+      "lng": -98.77164477550663,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-09. APHIS reports location at county level, so the pin is approximate; SU:30654:27, SS:13167:27."
+    },
+    {
+      "id": 232,
+      "date": "2026-12-09",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Jim Hogg",
+      "state": "TX",
+      "lat": 27.042250117760165,
+      "lng": -98.72428109176727,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-09. APHIS reports location at county level, so the pin is approximate; SU:30655:27, SS:13168:27."
+    },
+    {
+      "id": 233,
+      "date": "2026-12-09",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Mcmullen",
+      "state": "TX",
+      "lat": 28.39714173801051,
+      "lng": -98.58989684936033,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-09. APHIS reports location at county level, so the pin is approximate; SU:30648:27, SS:13166:27."
+    },
+    {
+      "id": 234,
+      "date": "2026-12-10",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Hidalgo",
+      "state": "TX",
+      "lat": 26.410163128202743,
+      "lng": -98.18762185172828,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:30872:27, SS:13191:27."
+    },
+    {
+      "id": 235,
+      "date": "2026-12-10",
+      "species": "Porcine",
+      "animal": "Pig",
+      "county": "Kleberg",
+      "state": "TX",
+      "lat": 27.449162413737042,
+      "lng": -97.6388586211374,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:30953:27, SS:13193:27."
+    },
+    {
+      "id": 236,
+      "date": "2026-12-10",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "La Salle",
+      "state": "TX",
+      "lat": 28.322886719337045,
+      "lng": -99.12039488665964,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:31015:27, SS:13190:27."
+    },
+    {
+      "id": 237,
+      "date": "2026-12-10",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Mcmullen",
+      "state": "TX",
+      "lat": 28.361582398327265,
+      "lng": -98.59432451696748,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:30862:27, SS:13189:27."
+    },
+    {
+      "id": 238,
+      "date": "2026-12-10",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Starr",
+      "state": "TX",
+      "lat": 26.53463556382749,
+      "lng": -98.73538850222384,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:30878:27, SS:13192:27."
     }
   ],
   "quarantineZones": [
@@ -3323,27 +3544,27 @@
   "speciesBreakdown": [
     {
       "species": "Bovine (Cattle)",
-      "count": 129,
-      "percentage": 59
+      "count": 140,
+      "percentage": 60
     },
     {
       "species": "Canine (Dogs)",
-      "count": 24,
+      "count": 27,
       "percentage": 11
     },
     {
       "species": "Caprine (Goats)",
       "count": 8,
-      "percentage": 4
+      "percentage": 3
     },
     {
       "species": "Ovine (Sheep)",
       "count": 27,
-      "percentage": 12
+      "percentage": 11
     },
     {
       "species": "Equine (Horses)",
-      "count": 23,
+      "count": 25,
       "percentage": 11
     },
     {
@@ -3363,8 +3584,8 @@
     },
     {
       "species": "Porcine",
-      "count": 1,
-      "percentage": 0
+      "count": 2,
+      "percentage": 1
     }
   ],
   "stateResponses": [
