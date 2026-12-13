@@ -151,6 +151,14 @@ function deriveAnimal(species, raw) {
 
 // What has to change in the DB to match APHIS. Cases are matched on the APHIS subject id. A case
 // APHIS stops listing is reported, never deleted: that call is left to a person.
+//
+// Every field compared here is a field verify-sync.mjs asserts, and for the same reason: a
+// difference the diff ignores is one the cron can never repair, so it fails verification forever.
+// County was ignored until APHIS restyled "Mcmullen" to "McMullen" and five rows were stranded.
+// `animal` is deliberately excluded -- the first four cases are hand-seeded as "Calf", which
+// APHIS's Species column cannot express, and re-syncing would flatten that detail back to "Cattle".
+export const SYNCED_FIELDS = ['status', 'date', 'county', 'state', 'species'];
+
 export function diffCases(dbRows, aphisRows) {
   const bySu = new Map(dbRows.filter((r) => r.aphis_id).map((r) => [r.aphis_id, r]));
   const inserts = [];
@@ -158,7 +166,7 @@ export function diffCases(dbRows, aphisRows) {
   for (const row of aphisRows) {
     const existing = bySu.get(row.su);
     if (!existing) inserts.push(row);
-    else if (existing.status !== row.status || existing.date !== row.date) updates.push({ id: existing.id, ...row });
+    else if (SYNCED_FIELDS.some((f) => existing[f] !== row[f])) updates.push({ id: existing.id, ...row });
   }
   const seen = new Set(aphisRows.map((r) => r.su));
   const notInAphis = dbRows.filter((r) => !r.aphis_id || !seen.has(r.aphis_id)).map((r) => r.id);

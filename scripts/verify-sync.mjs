@@ -25,14 +25,38 @@ const sql = neon(process.env.DATABASE_URL);
 const db = await sql`select id, date::text as date, inactive_date::text as inactive_date, status,
   aphis_id, county, state, species, animal from screwworm_cases order by id`;
 
+// Cases APHIS has listed and then withdrawn. The cron reports these and never deletes them --
+// removing a confirmed case is a person's call -- so without an entry here the three-way check
+// fails on the totals forever and stops being able to tell a known gap from fresh drift.
+// Each entry needs the APHIS subject id and why it is here. Clearing one means deciding whether
+// the case is real; a withdrawn case kept in the tracker overstates the public count by one.
+const WITHDRAWN = {
+  'SU:30996:27': 'Webb Co. TX, confirmed 12/11/2026. The cron pulled it from ExportToCSV at '
+    + '2026-12-12T00:00:43Z; the 2026-12-13 export no longer lists it (SS:13202:27 is absent '
+    + 'entirely) and Webb\'s latest case is now 12/10. Pending a call on whether APHIS retracted it.',
+};
+
 const act = (rows) => rows.filter((r) => r.status === 'active').length;
+// Withdrawn cases are counted out of the DB and fallback totals, not out of the rows themselves:
+// they are still served, still on the map, and still compared field-by-field below.
+// The fallback carries no APHIS id -- only the SU inside `notes` -- so it is matched to the DB by
+// `id` further down, and only the DB is filtered here.
+const dbKept = db.filter((r) => !WITHDRAWN[r.aphis_id]);
+const withheld = db.length - dbKept.length;
+
 console.log(`APHIS    ${aphis.length} / ${act(aphis)} active`);
-console.log(`DB       ${db.length} / ${act(db)} active`);
+console.log(`DB       ${db.length} / ${act(db)} active  (${withheld} withdrawn -> ${dbKept.length} / ${act(dbKept)})`);
 console.log(`fallback ${fb.confirmedCases.length} / ${act(fb.confirmedCases)} active`);
+for (const [su, why] of Object.entries(WITHDRAWN)) console.log(`withdrawn ${su}: ${why}`);
 
 const fail = [];
-if (!(aphis.length === db.length && db.length === fb.confirmedCases.length)) fail.push('totals disagree');
-if (!(act(aphis) === act(db) && act(db) === act(fb.confirmedCases))) fail.push('active counts disagree');
+if (!(aphis.length === dbKept.length && db.length === fb.confirmedCases.length)) fail.push('totals disagree');
+if (!(act(aphis) === act(dbKept) && act(db) === act(fb.confirmedCases))) fail.push('active counts disagree');
+// An entry that no longer matches a DB row is stale and would silently loosen the totals check.
+for (const su of Object.keys(WITHDRAWN)) {
+  if (!db.some((r) => r.aphis_id === su)) fail.push(`WITHDRAWN lists ${su}, which is not in the DB -- drop the entry`);
+  if (aphis.some((a) => a.su === su)) fail.push(`WITHDRAWN lists ${su}, but APHIS is listing it again -- drop the entry`);
+}
 
 // fallback vs DB, per case, on every served field
 const dbById = new Map(db.map((r) => [r.id, r]));
