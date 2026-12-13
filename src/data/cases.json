@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-11T08:00:46.826Z",
-  "lastChecked": "2026-12-11T08:00:46.826Z",
+  "lastUpdated": "2026-12-13T10:37:34.533Z",
+  "lastChecked": "2026-12-13T10:37:34.533Z",
   "confirmedCases": [
     {
       "id": 1,
@@ -1857,8 +1857,8 @@
       "state": "TX",
       "lat": 26.410858174041255,
       "lng": -98.16137147736528,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-12",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-17. APHIS reports location at county level, so the pin is approximate; SU:29063:27."
     },
     {
@@ -1896,8 +1896,8 @@
       "state": "TX",
       "lat": 29.367686151490783,
       "lng": -99.10196835972773,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-13",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-18. APHIS reports location at county level, so the pin is approximate; SU:29121:27, SS:12968:27."
     },
     {
@@ -1935,8 +1935,8 @@
       "state": "TX",
       "lat": 27.039810643113952,
       "lng": -98.73708899711815,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-13",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-19. APHIS reports location at county level, so the pin is approximate; SU:29082:27, SS:12971:27."
     },
     {
@@ -1961,8 +1961,8 @@
       "state": "TX",
       "lat": 26.550074636765896,
       "lng": -98.76375404682163,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-12",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-19. APHIS reports location at county level, so the pin is approximate; SU:29148:27, SS:12986:27."
     },
     {
@@ -2000,8 +2000,8 @@
       "state": "TX",
       "lat": 31.831281659503514,
       "lng": -102.00684880430188,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-12",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-20. APHIS reports location at county level, so the pin is approximate; SU:29182:27, SS:12995:27."
     },
     {
@@ -2013,8 +2013,8 @@
       "state": "TX",
       "lat": 26.537999615800494,
       "lng": -98.71699618074837,
-      "status": "active",
-      "inactiveDate": null,
+      "status": "inactive",
+      "inactiveDate": "2026-12-13",
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-11-20. APHIS reports location at county level, so the pin is approximate; SU:29213:27, SS:12996:27."
     },
     {
@@ -2321,7 +2321,7 @@
       "date": "2026-11-25",
       "species": "Cervid",
       "animal": "Deer",
-      "county": "Mcmullen",
+      "county": "McMullen",
       "state": "TX",
       "lat": 28.362049479850572,
       "lng": -98.58352887066229,
@@ -2542,7 +2542,7 @@
       "date": "2026-11-29",
       "species": "Bovine",
       "animal": "Cattle",
-      "county": "Mcmullen",
+      "county": "McMullen",
       "state": "TX",
       "lat": 28.38236253585319,
       "lng": -98.56074450524372,
@@ -2802,7 +2802,7 @@
       "date": "2026-12-03",
       "species": "Bovine",
       "animal": "Cattle",
-      "county": "Mcmullen",
+      "county": "McMullen",
       "state": "TX",
       "lat": 28.390504842881256,
       "lng": -98.5636808765325,
@@ -2984,7 +2984,7 @@
       "date": "2026-12-09",
       "species": "Bovine",
       "animal": "Cattle",
-      "county": "Mcmullen",
+      "county": "McMullen",
       "state": "TX",
       "lat": 28.39714173801051,
       "lng": -98.58989684936033,
@@ -3036,7 +3036,7 @@
       "date": "2026-12-10",
       "species": "Bovine",
       "animal": "Cattle",
-      "county": "Mcmullen",
+      "county": "McMullen",
       "state": "TX",
       "lat": 28.361582398327265,
       "lng": -98.59432451696748,
@@ -3056,6 +3056,188 @@
       "status": "active",
       "inactiveDate": null,
       "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:30878:27, SS:13192:27."
+    },
+    {
+      "id": 239,
+      "date": "2026-12-10",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Duval",
+      "state": "TX",
+      "lat": 27.667687972650153,
+      "lng": -98.48940719404574,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:30656:27, SS:13197:27."
+    },
+    {
+      "id": 240,
+      "date": "2026-12-10",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Starr",
+      "state": "TX",
+      "lat": 26.550506827855568,
+      "lng": -98.76655657673112,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:31038:27, SS:13196:27."
+    },
+    {
+      "id": 241,
+      "date": "2026-12-10",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Webb",
+      "state": "TX",
+      "lat": 27.7674269606468,
+      "lng": -99.36693036265665,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:31031:27, SS:13194:27."
+    },
+    {
+      "id": 242,
+      "date": "2026-12-10",
+      "species": "Porcine",
+      "animal": "Pig",
+      "county": "Wilson",
+      "state": "TX",
+      "lat": 29.202009918697776,
+      "lng": -98.11272737688593,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:30879:27, SS:13198:27."
+    },
+    {
+      "id": 246,
+      "date": "2026-12-10",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Bexar",
+      "state": "TX",
+      "lat": 29.47508879063735,
+      "lng": -98.49018176594824,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:30973:27, SS:13206:27."
+    },
+    {
+      "id": 247,
+      "date": "2026-12-10",
+      "species": "Canine",
+      "animal": "Dog",
+      "county": "Hidalgo",
+      "state": "TX",
+      "lat": 26.404185649393757,
+      "lng": -98.17161236169444,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:30955:27, SS:13210:27."
+    },
+    {
+      "id": 248,
+      "date": "2026-12-10",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Medina",
+      "state": "TX",
+      "lat": 29.334412400502636,
+      "lng": -99.1410820862617,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-10. APHIS reports location at county level, so the pin is approximate; SU:30972:27, SS:13208:27."
+    },
+    {
+      "id": 243,
+      "date": "2026-12-11",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Kleberg",
+      "state": "TX",
+      "lat": 27.413871963750978,
+      "lng": -97.66750171437984,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-11. APHIS reports location at county level, so the pin is approximate; SU:30975:27, SS:13205:27."
+    },
+    {
+      "id": 244,
+      "date": "2026-12-11",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "La Salle",
+      "state": "TX",
+      "lat": 28.37644919688585,
+      "lng": -99.1008024074832,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-11. APHIS reports location at county level, so the pin is approximate; SU:30974:27, SS:13204:27."
+    },
+    {
+      "id": 245,
+      "date": "2026-12-11",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Webb",
+      "state": "TX",
+      "lat": 27.7377352742841,
+      "lng": -99.367491073252,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-11. APHIS reports location at county level, so the pin is approximate; SU:30996:27, SS:13202:27."
+    },
+    {
+      "id": 249,
+      "date": "2026-12-11",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Duval",
+      "state": "TX",
+      "lat": 27.700567129669793,
+      "lng": -98.50784263719318,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-11. APHIS reports location at county level, so the pin is approximate; SU:31046:27, SS:13209:27."
+    },
+    {
+      "id": 250,
+      "date": "2026-12-11",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Hidalgo",
+      "state": "TX",
+      "lat": 26.399392365715908,
+      "lng": -98.18090823716427,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-11. APHIS reports location at county level, so the pin is approximate; SU:30981:27, SS:13207:27."
+    },
+    {
+      "id": 251,
+      "date": "2026-12-11",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Starr",
+      "state": "TX",
+      "lat": 26.52181787815905,
+      "lng": -98.76550338905786,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-11. APHIS reports location at county level, so the pin is approximate; SU:31043:27, SS:13211:27."
+    },
+    {
+      "id": 252,
+      "date": "2026-12-12",
+      "species": "Bovine",
+      "animal": "Cattle",
+      "county": "Medina",
+      "state": "TX",
+      "lat": 29.381692968997495,
+      "lng": -99.13027313240443,
+      "status": "active",
+      "inactiveDate": null,
+      "notes": "Added automatically from the APHIS case-level data; confirmed 2026-12-12. APHIS reports location at county level, so the pin is approximate; SU:31093:27, SS:13233:27."
     }
   ],
   "quarantineZones": [
@@ -3544,12 +3726,12 @@
   "speciesBreakdown": [
     {
       "species": "Bovine (Cattle)",
-      "count": 140,
-      "percentage": 60
+      "count": 152,
+      "percentage": 61
     },
     {
       "species": "Canine (Dogs)",
-      "count": 27,
+      "count": 28,
       "percentage": 11
     },
     {
@@ -3565,7 +3747,7 @@
     {
       "species": "Equine (Horses)",
       "count": 25,
-      "percentage": 11
+      "percentage": 10
     },
     {
       "species": "Cervid (Elk)",
@@ -3584,7 +3766,7 @@
     },
     {
       "species": "Porcine",
-      "count": 2,
+      "count": 3,
       "percentage": 1
     }
   ],
