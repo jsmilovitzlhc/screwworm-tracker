@@ -12,6 +12,7 @@
 import { neon } from '@neondatabase/serverless';
 import { readFileSync } from 'fs';
 import { parseCsv, normalizeRow } from '../api/_lib/aphis.js';
+import { WITHDRAWN as WITHDRAWN_STATUS, isCounted } from '../api/_lib/case-status.js';
 
 // Case Type "Fly Trap" rows are adult-fly detections, not infested animals. The tracker plots
 // animal cases, so they are dropped here -- counting them is what produced a headline claiming
@@ -25,37 +26,47 @@ const sql = neon(process.env.DATABASE_URL);
 const db = await sql`select id, date::text as date, inactive_date::text as inactive_date, status,
   aphis_id, county, state, species, animal from screwworm_cases order by id`;
 
-// Cases APHIS has listed and then withdrawn. The cron reports these and never deletes them --
-// removing a confirmed case is a person's call -- so without an entry here the three-way check
-// fails on the totals forever and stops being able to tell a known gap from fresh drift.
-// Each entry needs the APHIS subject id and why it is here. Clearing one means deciding whether
-// the case is real; a withdrawn case kept in the tracker overstates the public count by one.
+// Why each withdrawn case is withdrawn. The status itself now lives on the row, in the DB and the
+// fallback, so this map no longer does the filtering -- it carries the reasoning, which a status
+// column cannot. Every row marked `withdrawn` must be explained here and every entry must still
+// match a withdrawn row, so neither can rot unnoticed.
+//
+// Clearing an entry means deciding the case is real: set the status back and APHIS's own count
+// has to move with it. A withdrawn case left counted overstates the public case count by one.
 const WITHDRAWN = {
   'SU:30996:27': 'Webb Co. TX, confirmed 12/11/2026. The cron pulled it from ExportToCSV at '
-    + '2026-12-12T00:00:43Z; the 2026-12-13 export no longer lists it (SS:13202:27 is absent '
-    + 'entirely) and Webb\'s latest case is now 12/10. Pending a call on whether APHIS retracted it.',
+    + '2026-12-12T00:00:43Z; it has been absent from every export since 2026-12-13 (SS:13202:27 '
+    + 'is absent entirely) and Webb\'s latest case is 12/10. Marked withdrawn 2026-12-15 after '
+    + 'three consecutive exports without it.',
 };
 
 const act = (rows) => rows.filter((r) => r.status === 'active').length;
-// Withdrawn cases are counted out of the DB and fallback totals, not out of the rows themselves:
-// they are still served, still on the map, and still compared field-by-field below.
-// The fallback carries no APHIS id -- only the SU inside `notes` -- so it is matched to the DB by
-// `id` further down, and only the DB is filtered here.
-const dbKept = db.filter((r) => !WITHDRAWN[r.aphis_id]);
+// Withdrawn cases are counted out of the totals, not out of the rows: they are still served, still
+// on the map, and still compared field-by-field below. APHIS is compared against the counted sets.
+const dbKept = db.filter(isCounted);
+const fbKept = fb.confirmedCases.filter(isCounted);
 const withheld = db.length - dbKept.length;
 
 console.log(`APHIS    ${aphis.length} / ${act(aphis)} active`);
 console.log(`DB       ${db.length} / ${act(db)} active  (${withheld} withdrawn -> ${dbKept.length} / ${act(dbKept)})`);
-console.log(`fallback ${fb.confirmedCases.length} / ${act(fb.confirmedCases)} active`);
+console.log(`fallback ${fb.confirmedCases.length} / ${act(fb.confirmedCases)} active  (${fb.confirmedCases.length - fbKept.length} withdrawn -> ${fbKept.length} / ${act(fbKept)})`);
 for (const [su, why] of Object.entries(WITHDRAWN)) console.log(`withdrawn ${su}: ${why}`);
 
 const fail = [];
-if (!(aphis.length === dbKept.length && db.length === fb.confirmedCases.length)) fail.push('totals disagree');
-if (!(act(aphis) === act(dbKept) && act(db) === act(fb.confirmedCases))) fail.push('active counts disagree');
-// An entry that no longer matches a DB row is stale and would silently loosen the totals check.
+if (!(aphis.length === dbKept.length && dbKept.length === fbKept.length)) fail.push('counted totals disagree');
+if (!(act(aphis) === act(dbKept) && act(dbKept) === act(fbKept))) fail.push('counted active counts disagree');
+// Withdrawn rows are still served, so the raw row counts must match too.
+if (db.length !== fb.confirmedCases.length) fail.push('row counts disagree');
+// A withdrawn row with no entry here, or an entry with no row, means one of the two is stale.
+const withdrawnRows = db.filter((r) => r.status === WITHDRAWN_STATUS);
+for (const r of withdrawnRows) {
+  if (!WITHDRAWN[r.aphis_id]) fail.push(`id${r.id} ${r.aphis_id} is withdrawn with no WITHDRAWN entry explaining why`);
+}
 for (const su of Object.keys(WITHDRAWN)) {
-  if (!db.some((r) => r.aphis_id === su)) fail.push(`WITHDRAWN lists ${su}, which is not in the DB -- drop the entry`);
-  if (aphis.some((a) => a.su === su)) fail.push(`WITHDRAWN lists ${su}, but APHIS is listing it again -- drop the entry`);
+  const row = db.find((r) => r.aphis_id === su);
+  if (!row) fail.push(`WITHDRAWN lists ${su}, which is not in the DB -- drop the entry`);
+  else if (row.status !== WITHDRAWN_STATUS) fail.push(`WITHDRAWN lists ${su}, but its status is "${row.status}" -- drop the entry or mark the row`);
+  if (aphis.some((a) => a.su === su)) fail.push(`WITHDRAWN lists ${su}, but APHIS is listing it again -- drop the entry and restore the row`);
 }
 
 // fallback vs DB, per case, on every served field
@@ -87,6 +98,10 @@ for (const a of aphis) {
 // inactiveDate must exist on every inactive case and never on an active one, or the
 // active-by-day chart's history silently flattens.
 const noDate = fb.confirmedCases.filter((c) => c.status === 'inactive' && !c.inactiveDate);
+// A withdrawn case was retracted, not resolved. An inactiveDate on one would draw it as a case
+// that ran until the day it was withdrawn, which is exactly the history it is meant not to have.
+const withdrawnDated = fb.confirmedCases.filter((c) => c.status === WITHDRAWN_STATUS && c.inactiveDate);
+if (withdrawnDated.length) fail.push(`${withdrawnDated.length} withdrawn cases carrying an inactiveDate`);
 const badDate = fb.confirmedCases.filter((c) => c.status === 'active' && c.inactiveDate);
 const beforeConfirm = fb.confirmedCases.filter((c) => c.inactiveDate && c.inactiveDate < c.date);
 if (noDate.length) fail.push(`${noDate.length} inactive cases with no inactiveDate`);

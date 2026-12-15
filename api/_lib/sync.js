@@ -5,6 +5,7 @@
 // tracker accumulated sixty of them, each with its own subtly different idea of a "case".
 import { readFileSync } from 'fs';
 import { fetchAphisCases, diffCases } from './aphis.js';
+import { WITHDRAWN } from './case-status.js';
 
 const COUNTIES = JSON.parse(readFileSync(new URL('./us-counties.json', import.meta.url), 'utf-8'));
 const SOURCE_URL = 'https://www.aphis.usda.gov/animals/animal-health/livestock-and-poultry-disease/stop-screwworm/current-status/confirmed';
@@ -48,8 +49,18 @@ export async function syncFromAphis(sql) {
       on conflict (key) do update set value = excluded.value`,
   ]);
 
+  // Rows APHIS has stopped listing. Ones already marked `withdrawn` are a settled, reported state;
+  // separating them keeps a fresh disappearance visible instead of buried in a warning that has
+  // cried wolf on the same ids every four hours since the last one.
+  const byId = new Map(dbRows.map((r) => [r.id, r]));
+  const newlyMissing = notInAphis.filter((id) => byId.get(id)?.status !== WITHDRAWN);
+  const alreadyWithdrawn = notInAphis.filter((id) => byId.get(id)?.status === WITHDRAWN);
+
   if (skipped.length) console.error('No county coordinates for', skipped);
-  if (notInAphis.length) console.warn('In tracker but not in APHIS data:', notInAphis);
+  if (newlyMissing.length) {
+    console.warn('In tracker but not in APHIS data -- review and mark withdrawn if APHIS retracted it:',
+      newlyMissing.map((id) => `id${id} ${byId.get(id)?.aphis_id ?? 'no aphis_id'}`));
+  }
   return {
     aphisCases: aphisRows.length,
     inserted: located.length - skipped.length,
@@ -58,5 +69,7 @@ export async function syncFromAphis(sql) {
     insertedIds: located.filter((l) => l.coords).map((l) => l.row.su),
     skipped,
     notInAphis,
+    newlyMissing,
+    alreadyWithdrawn,
   };
 }

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import useCaseData from './hooks/useCaseData';
+import { isActive, isCounted } from '../api/_lib/case-status.js';
 import CaseMap from './components/CaseMap';
 import Timeline from './components/Timeline';
 import TradeImpact from './components/TradeImpact';
@@ -13,9 +14,12 @@ function App() {
   const isEmbed = new URLSearchParams(window.location.search).get('embed') === 'true';
   const { data, loading: dataLoading } = useCaseData();
 
-  const activeCases = useMemo(() => data.confirmedCases.filter(c => c.status === 'active'), [data]);
-  const states = useMemo(() => [...new Set(data.confirmedCases.map(c => c.state))], [data]);
-  const species = useMemo(() => [...new Set(data.confirmedCases.map(c => c.species))], [data]);
+  // Withdrawn cases stay on the map and in the timeline, flagged as withdrawn, but APHIS no longer
+  // stands behind them -- so every number on this page is drawn from the counted set.
+  const countedCases = useMemo(() => data.confirmedCases.filter(isCounted), [data]);
+  const activeCases = useMemo(() => countedCases.filter(isActive), [countedCases]);
+  const states = useMemo(() => [...new Set(countedCases.map(c => c.state))], [countedCases]);
+  const species = useMemo(() => [...new Set(countedCases.map(c => c.species))], [countedCases]);
 
   const lastUpdated = new Date(data.lastUpdated).toLocaleDateString('en-US', {
     month: 'long', day: 'numeric', year: 'numeric',
@@ -46,7 +50,7 @@ function App() {
 
       <div className="summary-cards">
         <div className="summary-card danger">
-          <div className="number">{data.confirmedCases.length}</div>
+          <div className="number">{countedCases.length}</div>
           <div className="label">Total Cases</div>
         </div>
         <div className="summary-card danger">

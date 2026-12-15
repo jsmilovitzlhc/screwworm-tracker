@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceDot } from 'recharts';
+import { ACTIVE, isCounted } from '../../api/_lib/case-status.js';
 
 const SPECIES_COLORS = {
   Bovine: '#9B1B30',
@@ -17,7 +18,7 @@ const SPECIES_ORDER = ['Bovine', 'Caprine', 'Canine', 'Ovine', 'Equine', 'Cervid
 // A case counts from its confirmation date until the day it went inactive.
 function isActiveOn(c, day) {
   if (c.date > day) return false;
-  if (c.status === 'active') return true;
+  if (c.status === ACTIVE) return true;
   return Boolean(c.inactiveDate) && day < c.inactiveDate;
 }
 
@@ -34,7 +35,11 @@ function pickLabeledBars(data) {
   return labeled;
 }
 
-export default function CasesByDay({ cases }) {
+export default function CasesByDay({ cases: allCases }) {
+  // A case APHIS withdrew was never a confirmed case, so it is dropped from the history outright
+  // rather than drawn as active up to the day it was withdrawn.
+  const cases = useMemo(() => allCases.filter(isCounted), [allCases]);
+
   const allSpecies = useMemo(() => {
     const s = new Set(cases.map(c => c.species));
     return [...SPECIES_ORDER.filter(sp => s.has(sp)), ...[...s].filter(sp => !SPECIES_ORDER.includes(sp))];
