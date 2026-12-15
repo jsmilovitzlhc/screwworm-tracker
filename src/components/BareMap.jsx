@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { MapContainer, TileLayer, CircleMarker, Circle, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { ACTIVE, WITHDRAWN } from '../../api/_lib/case-status.js';
+import { ACTIVE, WITHDRAWN, isCounted } from '../../api/_lib/case-status.js';
 
 // A withdrawn case is drawn hollow and dashed so it reads as neither active nor resolved: APHIS
 // listed it and then dropped it from its export, which is a different thing from a case closing.
@@ -39,6 +39,11 @@ export default function BareMap({ cases, quarantineZones, height = 400, showSlid
     () => cases.filter(c => c.date <= dates[dateIndex]),
     [cases, dates, dateIndex]
   );
+
+  // The pins include withdrawn cases -- they are drawn dashed and the legend says so -- but the
+  // label counts cases, and a withdrawn one is not one. Without this the slider reads "249 cases"
+  // directly beneath a "248 TOTAL" headline.
+  const countedFiltered = useMemo(() => filteredCases.filter(isCounted), [filteredCases]);
 
   const bounds = useMemo(() => {
     if (!cases.length) return null;
@@ -113,7 +118,7 @@ export default function BareMap({ cases, quarantineZones, height = 400, showSlid
           />
           <span className="date-slider-value">
             {new Date(dates[dateIndex] + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-            {' '}({filteredCases.length} case{filteredCases.length !== 1 ? 's' : ''})
+            {' '}({countedFiltered.length} case{countedFiltered.length !== 1 ? 's' : ''})
           </span>
         </div>
       )}
