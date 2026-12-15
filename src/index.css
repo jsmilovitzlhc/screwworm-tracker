@@ -259,6 +259,7 @@ body {
 
 .legend-dot.active { background: var(--red); border-color: var(--red); }
 .legend-dot.inactive { background: #999; border-color: #999; }
+.legend-dot.withdrawn { background: rgba(102, 102, 102, 0.12); border-color: #666; border-style: dashed; }
 .legend-dot.quarantine { background: rgba(196, 127, 23, 0.25); border-color: var(--amber); }
 
 /* ── Date Slider ── */
@@ -380,6 +381,12 @@ body {
   background: #FEF9EE;
   color: var(--amber);
   border: 1px solid var(--amber);
+}
+
+.badge-withdrawn {
+  background: #F4F4F4;
+  color: #666;
+  border: 1px dashed #666;
 }
 
 /* ── Trade Cards ── */

@@ -1,6 +1,19 @@
 import { useState, useMemo, useEffect } from 'react';
 import { MapContainer, TileLayer, CircleMarker, Circle, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
+import { ACTIVE, WITHDRAWN } from '../../api/_lib/case-status.js';
+
+// A withdrawn case is drawn hollow and dashed so it reads as neither active nor resolved: APHIS
+// listed it and then dropped it from its export, which is a different thing from a case closing.
+function markerStyle(status) {
+  if (status === ACTIVE) {
+    return { radius: 10, pathOptions: { color: '#9B1B30', fillColor: '#9B1B30', fillOpacity: 0.7, weight: 2 } };
+  }
+  if (status === WITHDRAWN) {
+    return { radius: 7, pathOptions: { color: '#666666', fillColor: '#666666', fillOpacity: 0.12, weight: 2, dashArray: '3 3' } };
+  }
+  return { radius: 7, pathOptions: { color: '#999999', fillColor: '#999999', fillOpacity: 0.7, weight: 2 } };
+}
 
 function FitBounds({ bounds }) {
   const map = useMap();
@@ -74,13 +87,7 @@ export default function BareMap({ cases, quarantineZones, height = 400, showSlid
             <CircleMarker
               key={c.id}
               center={[c.lat, c.lng]}
-              radius={c.status === 'active' ? 10 : 7}
-              pathOptions={{
-                color: c.status === 'active' ? '#9B1B30' : '#999999',
-                fillColor: c.status === 'active' ? '#9B1B30' : '#999999',
-                fillOpacity: 0.7,
-                weight: 2,
-              }}
+              {...markerStyle(c.status)}
             >
               <Popup>
                 <strong>Case #{caseRank[c.id]} — {c.species}</strong><br />
@@ -115,6 +122,7 @@ export default function BareMap({ cases, quarantineZones, height = 400, showSlid
         <div className="map-legend">
           <div className="legend-item"><div className="legend-dot active"></div> Active case</div>
           <div className="legend-item"><div className="legend-dot inactive"></div> Resolved</div>
+          <div className="legend-item"><div className="legend-dot withdrawn"></div> Withdrawn by APHIS</div>
           <div className="legend-item"><div className="legend-dot quarantine"></div> Quarantine zone</div>
         </div>
       )}

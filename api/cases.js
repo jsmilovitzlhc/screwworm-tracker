@@ -1,4 +1,5 @@
 import { neon } from '@neondatabase/serverless';
+import { isCounted } from './_lib/case-status.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -34,13 +35,17 @@ export default async function handler(req, res) {
       notes: c.notes,
     }));
 
+    // Withdrawn cases are still served -- the map and timeline show them, flagged -- but they are
+    // left out of every count, here and in the UI's summary cards.
+    const countedCases = confirmedCases.filter(isCounted);
+
     const speciesMap = {};
-    for (const c of confirmedCases) {
+    for (const c of countedCases) {
       const SPECIES_LABELS = { Avian: 'Avian (Poultry)', Bovine: 'Bovine (Cattle)', Canine: 'Canine (Dogs)', Caprine: 'Caprine (Goats)', Cervid: 'Cervid (Elk)', Feline: 'Feline (Cats)', Ovine: 'Ovine (Sheep)', Equine: 'Equine (Horses)' };
       const label = SPECIES_LABELS[c.species] || c.species;
       speciesMap[label] = (speciesMap[label] || 0) + 1;
     }
-    const total = confirmedCases.length;
+    const total = countedCases.length;
     const speciesBreakdown = Object.entries(speciesMap).map(([species, count]) => ({
       species,
       count,

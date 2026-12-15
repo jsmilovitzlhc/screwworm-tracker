@@ -1,9 +1,13 @@
+import { ACTIVE, WITHDRAWN, isCounted } from '../../api/_lib/case-status.js';
+
 export default function Timeline({ cases, internationalTimeline }) {
   const seenStates = new Set();
   const sortedCases = [...cases].sort((a, b) => a.date.localeCompare(b.date));
   const caseEvents = sortedCases.map(c => {
-    const isNewState = !seenStates.has(c.state);
-    seenStates.add(c.state);
+    // A withdrawn case must not claim a state's "New State" marker, nor consume it so that the
+    // state's first case APHIS still stands behind loses the badge.
+    const isNewState = isCounted(c) && !seenStates.has(c.state);
+    if (isCounted(c)) seenStates.add(c.state);
     return {
       date: c.date,
       title: `${c.species} (${c.animal}) — ${c.county} Co., ${c.state}`,
@@ -44,10 +48,13 @@ export default function Timeline({ cases, internationalTimeline }) {
             </div>
             <div className="timeline-title">{event.title}</div>
             {event.detail && <div className="timeline-detail">{event.detail}</div>}
-            {event.status === 'active' && (
+            {event.status === ACTIVE && (
               <span className={`timeline-badge ${event.isNewState ? 'badge-new-state' : 'badge-active'}`}>
                 {event.isNewState ? 'New State' : 'Active'}
               </span>
+            )}
+            {event.status === WITHDRAWN && (
+              <span className="timeline-badge badge-withdrawn">Withdrawn by APHIS</span>
             )}
           </div>
         ))}
