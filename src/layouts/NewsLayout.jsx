@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import useCaseData from '../hooks/useCaseData';
 import BareMap from '../components/BareMap';
 import useArticles, { formatDate, stripHtml } from '../hooks/useArticles';
@@ -18,11 +18,10 @@ function Accordion({ title, icon, children, defaultOpen = false }) {
 
 export default function NewsLayout() {
   const isEmbed = new URLSearchParams(window.location.search).get('embed') === 'true';
-  const { data } = useCaseData();
+  const { data, countedCases, activeCases, states } = useCaseData();
   const { articles, loading, error } = useArticles();
 
-  const activeCases = useMemo(() => data.confirmedCases.filter(c => c.status === 'active'), [data]);
-  const latestCase = data.confirmedCases[data.confirmedCases.length - 1];
+  const latestCase = countedCases[countedCases.length - 1];
 
   const allEvents = [
     ...data.internationalContext.timeline.map(e => ({
@@ -56,10 +55,10 @@ export default function NewsLayout() {
 
       {/* Hero banner */}
       <div className="news-hero">
-        <div className="news-hero-stat">{data.confirmedCases.length}</div>
+        <div className="news-hero-stat">{countedCases.length}</div>
         <div className="news-hero-text">
           <h2>Confirmed U.S. Screwworm Cases</h2>
-          <p>{activeCases.length} active across {[...new Set(data.confirmedCases.map(c => c.state))].length} states — latest: {latestCase.county} Co., {latestCase.state} ({latestCase.date})</p>
+          <p>{activeCases.length} active across {states.length} states — latest: {latestCase.county} Co., {latestCase.state} ({latestCase.date})</p>
         </div>
       </div>
 

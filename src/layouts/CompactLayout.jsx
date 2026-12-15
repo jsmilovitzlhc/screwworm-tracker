@@ -1,16 +1,12 @@
-import { useMemo } from 'react';
 import useCaseData from '../hooks/useCaseData';
 import BareMap from '../components/BareMap';
 import useArticles, { formatDate, formatShortDate, stripHtml } from '../hooks/useArticles';
 
 export default function CompactLayout() {
   const isEmbed = new URLSearchParams(window.location.search).get('embed') === 'true';
-  const { data } = useCaseData();
+  const { data, countedCases, activeCases, states, species } = useCaseData();
   const { articles, loading, error } = useArticles();
 
-  const activeCases = useMemo(() => data.confirmedCases.filter(c => c.status === 'active'), [data]);
-  const states = useMemo(() => [...new Set(data.confirmedCases.map(c => c.state))], [data]);
-  const species = useMemo(() => [...new Set(data.confirmedCases.map(c => c.species))], [data]);
 
   const allEvents = [
     ...data.internationalContext.timeline.map(e => ({
@@ -45,7 +41,7 @@ export default function CompactLayout() {
       {/* Horizontal stat bar */}
       <div className="compact-stat-bar">
         <div className="compact-stat danger">
-          <span className="compact-stat-num">{data.confirmedCases.length}</span>
+          <span className="compact-stat-num">{countedCases.length}</span>
           <span className="compact-stat-label">Cases</span>
         </div>
         <div className="compact-stat-divider" />
