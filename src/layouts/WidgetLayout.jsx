@@ -2,6 +2,11 @@ import { useMemo } from 'react';
 import { MapContainer, TileLayer, CircleMarker, Circle, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import useCaseData from '../hooks/useCaseData';
+import { ACTIVE, WITHDRAWN } from '../../api/_lib/case-status.js';
+
+// At widget scale a dashed outline is invisible, so a withdrawn case is simply dimmer than a
+// resolved one rather than carrying the same grey as a case that genuinely closed.
+const WITHDRAWN_COLOR = (status) => (status === WITHDRAWN ? '#C8C8C8' : '#999999');
 
 function FitBounds({ bounds }) {
   const map = useMap();
@@ -10,22 +15,7 @@ function FitBounds({ bounds }) {
 }
 
 export default function WidgetLayout() {
-  const { data } = useCaseData();
-
-  const activeCases = useMemo(
-    () => data.confirmedCases.filter(c => c.status === 'active'),
-    [data]
-  );
-
-  const states = useMemo(
-    () => [...new Set(data.confirmedCases.map(c => c.state))],
-    [data]
-  );
-
-  const species = useMemo(
-    () => [...new Set(data.confirmedCases.map(c => c.species))],
-    [data]
-  );
+  const { data, countedCases, activeCases, states, species } = useCaseData();
 
   const bounds = useMemo(() => {
     if (!data.confirmedCases.length) return null;
@@ -53,7 +43,7 @@ export default function WidgetLayout() {
 
       <div className="widget-stats">
         <div className="widget-stat">
-          <span className="widget-stat-num">{data.confirmedCases.length}</span>
+          <span className="widget-stat-num">{countedCases.length}</span>
           <span className="widget-stat-label">Cases</span>
         </div>
         <div className="widget-stat-divider" />
@@ -107,10 +97,10 @@ export default function WidgetLayout() {
             <CircleMarker
               key={c.id}
               center={[c.lat, c.lng]}
-              radius={c.status === 'active' ? 7 : 5}
+              radius={c.status === ACTIVE ? 7 : 5}
               pathOptions={{
-                color: c.status === 'active' ? '#9B1B30' : '#999999',
-                fillColor: c.status === 'active' ? '#9B1B30' : '#999999',
+                color: c.status === ACTIVE ? '#9B1B30' : WITHDRAWN_COLOR(c.status),
+                fillColor: c.status === ACTIVE ? '#9B1B30' : WITHDRAWN_COLOR(c.status),
                 fillOpacity: 0.7,
                 weight: 2,
               }}

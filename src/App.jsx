@@ -1,6 +1,4 @@
-import { useMemo } from 'react';
 import useCaseData from './hooks/useCaseData';
-import { isActive, isCounted } from '../api/_lib/case-status.js';
 import CaseMap from './components/CaseMap';
 import Timeline from './components/Timeline';
 import TradeImpact from './components/TradeImpact';
@@ -12,14 +10,7 @@ import NewsFeed from './components/NewsFeed';
 
 function App() {
   const isEmbed = new URLSearchParams(window.location.search).get('embed') === 'true';
-  const { data, loading: dataLoading } = useCaseData();
-
-  // Withdrawn cases stay on the map and in the timeline, flagged as withdrawn, but APHIS no longer
-  // stands behind them -- so every number on this page is drawn from the counted set.
-  const countedCases = useMemo(() => data.confirmedCases.filter(isCounted), [data]);
-  const activeCases = useMemo(() => countedCases.filter(isActive), [countedCases]);
-  const states = useMemo(() => [...new Set(countedCases.map(c => c.state))], [countedCases]);
-  const species = useMemo(() => [...new Set(countedCases.map(c => c.species))], [countedCases]);
+  const { data, loading: dataLoading, countedCases, activeCases, states, species } = useCaseData();
 
   const lastUpdated = new Date(data.lastUpdated).toLocaleDateString('en-US', {
     month: 'long', day: 'numeric', year: 'numeric',

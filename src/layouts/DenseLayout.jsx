@@ -7,7 +7,7 @@ import useArticles, { formatDate, formatShortDate, stripHtml } from '../hooks/us
 export default function DenseLayout() {
   const isEmbed = new URLSearchParams(window.location.search).get('embed') === 'true';
   const rootRef = useRef(null);
-  const { data } = useCaseData();
+  const { data, countedCases, activeCases, states, species } = useCaseData();
   const { articles, loading, error } = useArticles();
 
   useEffect(() => {
@@ -22,9 +22,6 @@ export default function DenseLayout() {
     return () => observer.disconnect();
   }, [isEmbed, loading]);
 
-  const activeCases = useMemo(() => data.confirmedCases.filter(c => c.status === 'active'), [data]);
-  const states = useMemo(() => [...new Set(data.confirmedCases.map(c => c.state))], [data]);
-  const species = useMemo(() => [...new Set(data.confirmedCases.map(c => c.species))], [data]);
 
   const caseRank = useMemo(() => {
     const map = {};
@@ -80,7 +77,7 @@ export default function DenseLayout() {
         </div>
         <div className="bb-ticker-stats">
           <div className="bb-stat">
-            <span className="bb-stat-num">{data.confirmedCases.length}</span>
+            <span className="bb-stat-num">{countedCases.length}</span>
             <span className="bb-stat-label">TOTAL</span>
           </div>
           <div className="bb-stat">
@@ -113,7 +110,7 @@ export default function DenseLayout() {
         <div className="bb-cases">
           <div className="bb-cases-header">
             <span>Confirmed Cases</span>
-            <span className="bb-cases-count">{data.confirmedCases.length}</span>
+            <span className="bb-cases-count">{countedCases.length}</span>
           </div>
           {recentCases.map(c => (
             <div className={`bb-case-row ${c.status}`} key={c.id}>

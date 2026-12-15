@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import fallbackData from '../data/cases.json';
+import { isActive, isCounted } from '../../api/_lib/case-status.js';
 
 export default function useCaseData() {
   const [data, setData] = useState(fallbackData);
@@ -23,5 +24,16 @@ export default function useCaseData() {
     return () => { cancelled = true; };
   }, []);
 
-  return { data, loading, error };
+  // Every headline number is derived here, once, because it is published from four layouts and a
+  // widget. Each used to filter `confirmedCases` itself, so marking a case withdrawn in the DB
+  // corrected the active count everywhere and left all five total counts an inflated 249.
+  //
+  // `data.confirmedCases` stays the full set -- the maps and the timeline show withdrawn cases on
+  // purpose, flagged. Anything that counts should use these.
+  const countedCases = useMemo(() => data.confirmedCases.filter(isCounted), [data]);
+  const activeCases = useMemo(() => countedCases.filter(isActive), [countedCases]);
+  const states = useMemo(() => [...new Set(countedCases.map(c => c.state))], [countedCases]);
+  const species = useMemo(() => [...new Set(countedCases.map(c => c.species))], [countedCases]);
+
+  return { data, loading, error, countedCases, activeCases, states, species };
 }
